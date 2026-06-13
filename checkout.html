@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#11998e,#38ef7d);
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+background:white;
+width:500px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:#333;
+margin-bottom:20px;
+}
+
+.summary{
+background:#f8f9fa;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.summary h3{
+margin-top:0;
+color:#28a745;
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+font-size:15px;
+}
+
+textarea{
+height:100px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#218838;
+}
+
+.back-btn{
+display:block;
+width:220px;
+margin:20px auto;
+text-align:center;
+background:#1565c0;
+color:white;
+padding:12px;
+border-radius:8px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.back-btn:hover{
+background:#0d47a1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Checkout</h1>
+
+<div class="summary">
+
+<h3>Order Summary</h3>
+
+<p>
+Items Ready For Checkout
+</p>
+
+<p>
+Fast Delivery Available
+</p>
+
+<p>
+Secure Payment
+</p>
+
+</div>
+
+<input
+type="text"
+id="name"
+placeholder="Enter Full Name"
+>
+
+<input
+type="tel"
+id="mobile"
+placeholder="Enter Mobile Number"
+maxlength="10"
+>
+
+<input
+type="email"
+id="email"
+placeholder="Enter Email Address"
+>
+
+<textarea
+id="address"
+placeholder="Enter Delivery Address">
+</textarea>
+
+<select id="payment">
+
+<option value="">
+Select Payment Method
+</option>
+
+<option>
+Cash On Delivery
+</option>
+
+<option>
+UPI
+</option>
+
+<option>
+Credit Card
+</option>
+
+<option>
+Debit Card
+</option>
+
+</select>
+
+<button onclick="placeOrder()">
+Place Order
+</button>
+
+<button onclick="window.location.href='/tracking.html'">
+Track Order
+</button>
+
+<a href="/cart-page" class="back-btn">
+← Back To Cart
+</a>
+
+</div>
+
+<script>
+
+async function placeOrder(){
+
+const name =
+document.getElementById("name").value;
+
+const mobile =
+document.getElementById("mobile").value;
+
+const email =
+document.getElementById("email").value;
+
+const address =
+document.getElementById("address").value;
+
+const payment =
+document.getElementById("payment").value;
+
+if(
+!name ||
+!mobile ||
+!email ||
+!address ||
+!payment
+){
+alert("Please fill all fields");
+return;
+}
+
+if(!/^[0-9]{10}$/.test(mobile)){
+alert("Please enter a valid 10-digit mobile number");
+return;
+}
+
+const cartResponse = await fetch("/cart");
+
+const cart = await cartResponse.json();
+
+localStorage.setItem(
+"orderedProducts",
+JSON.stringify(cart)
+);
+
+const orderNumber =
+"ORD" +
+Math.floor(100000 + Math.random() * 900000);
+
+localStorage.setItem(
+"orderNumber",
+orderNumber
+);
+
+localStorage.setItem(
+"customerName",
+name
+);
+
+localStorage.setItem(
+"orderPlaced",
+"true"
+);
+
+await fetch("/clear-cart",{
+method:"DELETE"
+});
+
+alert(
+"Order Placed Successfully!\n\n" +
+"Order Number: " + orderNumber +
+"\nCustomer: " + name +
+"\nMobile: " + mobile +
+"\nPayment: " + payment +
+"\n\nThank you for shopping with us!"
+);
+
+setTimeout(() => {
+  window.location.href = "/tracking.html";
+}, 2000);
+
+}
+
+</script>
+
+</body>
+</html>

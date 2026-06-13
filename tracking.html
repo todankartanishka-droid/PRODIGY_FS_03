@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Order Tracking</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#1e3c72,#2a5298,#4facfe);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+width:500px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h1{
+color:#1e3c72;
+}
+
+.order-id{
+font-size:20px;
+font-weight:bold;
+color:#28a745;
+margin:15px;
+}
+
+.progress{
+background:#ddd;
+height:20px;
+border-radius:20px;
+overflow:hidden;
+margin:20px 0;
+}
+
+.progress-bar{
+height:100%;
+width:75%;
+background:#28a745;
+border-radius:20px;
+transition:1s;
+}
+
+
+.step{
+background:#f8f9fa;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+font-size:17px;
+}
+
+.active{
+background:#d4edda;
+border-left:5px solid #28a745;
+}
+
+
+.info{
+background:#eef4ff;
+padding:15px;
+border-radius:10px;
+margin-top:15px;
+}
+
+
+.back-btn{
+display:block;
+margin-top:20px;
+background:#1e3c72;
+color:white;
+padding:12px;
+border-radius:8px;
+text-decoration:none;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+Order Tracking
+</h1>
+
+
+<div class="order-id" id="orderId">
+Order ID:
+</div>
+
+
+<div class="info">
+
+<p id="customer">
+Customer:
+</p>
+
+<p>
+Estimated Delivery:
+3-5 Days
+</p>
+
+<p id="date">
+
+</p>
+
+</div>
+
+<div class="info">
+
+<h3>Products Ordered</h3>
+
+<div id="products"></div>
+
+</div>
+
+
+
+<div class="progress">
+
+<div class="progress-bar">
+
+</div>
+
+</div>
+
+
+
+<div class="step active">
+Order Received
+</div>
+
+
+<div class="step active">
+Shipped
+</div>
+
+
+<div class="step active">
+Out For Delivery
+</div>
+
+
+<div class="step">
+Delivered
+</div>
+
+
+
+<a href="/" class="back-btn">
+← Back To Store
+</a>
+
+
+
+</div>
+
+
+
+<script>
+
+const orderPlaced =
+localStorage.getItem("orderPlaced");
+
+
+if(orderPlaced !== "true"){
+
+alert(
+"Please place an order first to track your order."
+);
+
+window.location.href="/checkout.html";
+
+}
+
+
+const orderNumber =
+localStorage.getItem("orderNumber");
+
+const customer =
+localStorage.getItem("customerName");
+
+const products =
+JSON.parse(
+localStorage.getItem("orderedProducts")
+) || [];
+
+
+let productHTML = "";
+
+
+products.forEach(product => {
+
+productHTML += `
+<p>
+${product.name}
+<br>
+Price: ₹${product.price}
+</p>
+`;
+
+});
+
+
+document.getElementById(
+"products"
+).innerHTML =
+productHTML || "No products found";
+
+
+
+document.getElementById("orderId")
+.innerHTML =
+"Order ID: " + 
+(orderNumber || "ORD123456");
+
+
+
+document.getElementById("customer")
+.innerHTML =
+"Customer: " +
+(customer || "Guest");
+
+
+
+document.getElementById("date")
+.innerHTML =
+"Order Date: " +
+new Date().toDateString();
+
+
+
+</script>
+
+
+</body>
+</html>

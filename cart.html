@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shopping Cart</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+margin:0;
+padding:20px;
+min-height:100vh;
+background-repeat:no-repeat;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.summary{
+display:flex;
+justify-content:space-between;
+background:#f8f9fa;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+font-weight:bold;
+font-size:18px;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#eef4ff;
+padding:20px;
+margin-bottom:15px;
+border-radius:12px;
+transition:0.3s;
+}
+
+.item:hover{
+transform:scale(1.02);
+}
+
+.remove-btn{
+background:#dc3545;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.checkout-btn{
+background:#28a745;
+color:white;
+padding:15px;
+display:block;
+text-align:center;
+border-radius:10px;
+text-decoration:none;
+font-size:18px;
+margin-top:20px;
+}
+
+.checkout-btn:hover{
+background:#218838;
+}
+
+.back-btn{
+display:block;
+width:220px;
+margin:20px auto;
+text-align:center;
+background:#1565c0;
+color:white;
+padding:12px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.back-btn:hover{
+background:#0d47a1;
+}
+
+.empty{
+text-align:center;
+padding:20px;
+font-size:18px;
+color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 style="text-align:center;">
+Local Electronics Store
+</h1>
+
+<p style="text-align:center;color:gray;">
+Fast Delivery • Best Prices • Secure Checkout
+</p>
+
+<div class="summary">
+<p id="itemCount">Total Items: 0</p>
+<p id="totalPrice">Total Price: ₹0</p>
+</div>
+
+<div id="cartItems"></div>
+
+<a href="#" class="checkout-btn" onclick="goToCheckout()">
+Proceed To Checkout
+</a>
+
+<a href="/" class="back-btn">
+← Continue Shopping
+</a>
+
+</div>
+
+<script>
+
+async function removeItem(index){
+
+await fetch("/remove-from-cart/" + index,{
+method:"DELETE"
+});
+
+loadCart();
+}
+
+async function loadCart(){
+
+const response=await fetch("/cart");
+
+const cart=await response.json();
+
+const cartItems=
+document.getElementById("cartItems");
+
+cartItems.innerHTML="";
+
+let total=0;
+
+document.getElementById("itemCount").innerText=
+"Total Items: " + cart.length;
+
+if(cart.length===0){
+
+cartItems.innerHTML=
+'<div class="empty">Your cart is empty</div>';
+
+document.getElementById("totalPrice").innerText=
+"Total Price: ₹0";
+
+return;
+}
+
+cart.forEach((item,index)=>{
+
+total += item.price;
+
+cartItems.innerHTML += `
+<div class="item">
+
+<img
+src="${item.image || 'https://via.placeholder.com/80'}"
+width="80"
+height="80"
+style="
+border-radius:10px;
+margin-right:15px;
+object-fit:cover;
+">
+
+<div class="item-info">
+
+<div class="item-name">
+${item.name}
+</div>
+
+<div class="item-price">
+₹${item.price}
+</div>
+
+</div>
+
+<button
+class="remove-btn"
+onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+`;
+
+});
+
+let gst = total * 0.18;
+let delivery = 50;
+let grandTotal = total + gst + delivery;
+
+document.getElementById("totalPrice").innerHTML=
+`
+Subtotal: ₹${total}<br>
+GST (18%): ₹${gst.toFixed(2)}<br>
+Delivery: ₹${delivery}<br>
+<hr>
+Grand Total: ₹${grandTotal.toFixed(2)}
+`;
+
+}
+
+function goToCheckout(){
+
+fetch("/cart")
+.then(response => response.json())
+.then(cart => {
+
+if(cart.length === 0){
+
+alert(
+"Your cart is empty. Please add products before checkout."
+);
+
+return;
+
+}
+
+window.location.href="/checkout.html";
+
+});
+
+}
+
+window.onload=loadCart;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Local Store E-Commerce</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#96c6da,#7eaedc,#5b8def);
+margin:0;
+padding:20px;
+}
+
+h1{
+text-align:center;
+color:#333;
+}
+
+#sort{
+display:block;
+width:250px;
+padding:10px;
+margin:15px auto;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+#search{
+width:300px;
+padding:10px;
+display:block;
+margin:20px auto;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+.products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.card{
+background:white;
+width:250px;
+padding:15px;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+text-align:center;
+transition:all 0.3s ease;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(79,172,254,0.8);
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+transition:0.3s;
+}
+
+.card:hover img{
+transform:scale(1.05);
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.card p{
+color:#555;
+}
+
+.card h4{
+color:#28a745;
+}
+
+button{
+background:#28a745;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#218838;
+}
+
+.view-cart{
+display:block;
+width:200px;
+margin:30px auto;
+text-align:center;
+background:#1e3c72;
+color:white;
+padding:12px;
+border-radius:8px;
+text-decoration:none;
+}
+
+.view-cart:hover{
+background:#162d56;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Local Electronics Store</h1>
+
+<input
+type="text"
+id="search"
+placeholder="Search Products..."
+onkeyup="searchProducts()"
+>
+
+<div style="text-align:center;margin:20px;">
+<button onclick="filterProducts('all')">All</button>
+<button onclick="filterProducts('Accessories')">Accessories</button>
+<button onclick="filterProducts('Audio')">Audio</button>
+<button onclick="filterProducts('Computers')">Computers</button>
+<button onclick="filterProducts('Networking')">Networking</button>
+<button onclick="filterProducts('Mobile')">Mobile</button>
+<button onclick="filterProducts('Entertainment')">Entertainment</button>
+<button onclick="filterProducts('Furniture')">Furniture</button>
+<button onclick="filterProducts('Security')">Security</button>
+</div>
+
+<select id="sort" onchange="sortProducts()">
+<option value="default">Sort Products</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+
+<div class="products">
+
+<div class="card" data-category="Accessories">
+
+<img src="images/mouse.webp">
+
+<h3>Wireless Mouse</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>"Smooth and reliable for daily use."</p>
+
+<p>
+Smooth wireless mouse for office and gaming.
+</p>
+
+<h4>₹500</h4>
+
+<button onclick="addToCart(
+'Wireless Mouse',
+500,
+'images/mouse.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Accessories">
+
+<img src="images/keyboard.webp">
+
+<h3>Keyboard</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.7)</p>
+
+<p>"Excellent typing experience."</p>
+
+<p>
+Mechanical keyboard with RGB lighting.
+</p>
+
+<h4>₹1000</h4>
+
+<button onclick="addToCart(
+'Keyboard',
+1000,
+'images/keyboard.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+
+<div class="card" data-category="Audio">
+
+<img src="images/head.webp">
+
+<h3>Headphones</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.9)</p>
+
+<p>"Amazing sound quality."</p>
+
+<p>
+Noise-cancelling wireless headphones.
+</p>
+
+<h4>₹1500</h4>
+
+<button onclick="addToCart(
+'Headphones',
+1500,
+'images/head.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+
+<div class="card" data-category="Audio">
+
+<img src="images/bluetooth.jpg">
+
+<h3>Bluetooth Speaker</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>"Deep bass and clear audio."</p>
+
+<p>
+Portable Bluetooth speaker with deep bass.
+</p>
+
+<h4>₹2000</h4>
+
+<button onclick="addToCart(
+'Bluetooth Speaker',
+2000,
+'images/bluetooth.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Computers">
+
+<img src="images/laptop.jpg">
+
+<h3>Laptop</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.9)</p>
+
+<p>"Fast performance for work and study."</p>
+
+<p>
+Powerful laptop for work and study.
+</p>
+
+<h4>₹45000</h4>
+
+<button onclick="addToCart(
+'Laptop',
+45000,
+'images/laptop.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Accessories">
+
+<img src="images/watch.webp">
+
+<h3>Smart Watch</h3>
+
+<p>⭐⭐⭐⭐☆ (4.6)</p>
+
+<p>"Great fitness tracking features."</p>
+
+<p>
+Track fitness and notifications.
+</p>
+
+<h4>₹2500</h4>
+
+<button onclick="addToCart(
+'Smart Watch',
+2500,
+'images/watch.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Mobile">
+
+<img src="images/phone.jpg">
+
+<h3>Smartphone</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>"Excellent camera and battery."</p>
+
+<p>
+Latest Android smartphone.
+</p>
+
+<h4>₹15000</h4>
+
+<button onclick="addToCart(
+'Smartphone',
+15000,
+'images/phone.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Computers">
+
+<img src="images/monitor.webp">
+
+<h3>Monitor</h3>
+
+<p>⭐⭐⭐⭐☆ (4.7)</p>
+
+<p>"Sharp display and vibrant colors."</p>
+
+<p>
+24-inch Full HD monitor.
+</p>
+
+<h4>₹8000</h4>
+
+<button onclick="addToCart(
+'Monitor',
+8000,
+'images/monitor.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Accessories">
+
+<img src="images/cam.webp">
+
+<h3>Webcam</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>
+"Crystal-clear video quality for meetings and streaming."
+</p>
+
+<p>
+HD webcam for online meetings.
+</p>
+
+<h4>₹1200</h4>
+
+<button onclick="addToCart(
+'Webcam',
+1200,
+'images/cam.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Computers">
+
+<img src="images/game.webp">
+
+<h3>Gaming Mouse</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>"Perfect for competitive gaming."</p>
+
+<p>
+RGB gaming mouse with high DPI.
+</p>
+
+<h4>₹900</h4>
+
+<button onclick="addToCart(
+'Gaming Mouse',
+900,
+'images/game.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Computers">
+
+<img src="images/printer.webp">
+
+<h3>Printer</h3>
+
+<p>⭐⭐⭐⭐☆ (4.6)</p>
+
+<p>"Easy wireless printing."</p>
+
+<p>
+All-in-one wireless printer.
+</p>
+
+<h4>₹6500</h4>
+
+<button onclick="addToCart(
+'Printer',
+6500,
+'images/printer.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Accessories">
+
+<img src="images/power.png">
+
+<h3>Power Bank</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>"Fast charging and long battery life."</p>
+
+<p>
+10000mAh fast charging power bank.
+</p>
+
+<h4>₹1200</h4>
+
+<button onclick="addToCart(
+'Power Bank',
+1200,
+'images/power.png'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Accessories">
+
+<img src="images/usb.jpg">
+
+<h3>USB Drive</h3>
+
+<p>⭐⭐⭐⭐☆ (4.5)</p>
+
+<p>"Good storage speed and portability."</p>
+
+<p>
+64GB high-speed USB storage.
+</p>
+
+<h4>₹700</h4>
+
+<button onclick="addToCart(
+'USB Drive',
+700,
+'images/usb.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Networking">
+
+<img src="images/wifi.jpg">
+
+<h3>WiFi Router</h3>
+
+<p>⭐⭐⭐⭐☆ (4.7)</p>
+
+<p>"Strong signal throughout the house."</p>
+
+<p>
+High-speed dual-band router.
+</p>
+
+<h4>₹2500</h4>
+
+<button onclick="addToCart(
+'WiFi Router',
+2500,
+'images/wifi.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Computers">
+
+<img src="images/ssd.jpg">
+
+<h3>SSD 512GB</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.9)</p>
+
+<p>"Very fast boot and load times."</p>
+
+<p>
+Fast solid state storage drive.
+</p>
+
+<h4>₹3500</h4>
+
+<button onclick="addToCart(
+'SSD 512GB',
+3500,
+'images/ssd.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Computers">
+
+<img src="images/hard.jpg">
+
+<h3>External Hard Disk</h3>
+
+<p>⭐⭐⭐⭐☆ (4.7)</p>
+
+<p>"Reliable backup storage."</p>
+
+<p>
+1TB portable storage device.
+</p>
+
+<h4>₹4500</h4>
+
+<button onclick="addToCart(
+'External Hard Disk',
+4500,
+'images/hard.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Audio">
+
+<img src="images/earbuds.webp">
+
+<h3>Wireless Earbuds</h3>
+
+<p>⭐⭐⭐⭐☆ (4.7)</p>
+
+<p>"Comfortable and long-lasting battery."</p>
+
+<p>
+Bluetooth earbuds with charging case.
+</p>
+
+<h4>₹1800</h4>
+
+<button onclick="addToCart(
+'Wireless Earbuds',
+1800,
+'images/earbuds.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Mobile">
+
+<img src="images/tablet.jpg">
+
+<h3>Tablet</h3>
+
+<p>⭐⭐⭐⭐☆ (4.7)</p>
+
+<p>"Perfect for study and entertainment."</p>
+
+<p>
+10-inch tablet for study and work.
+</p>
+
+<h4>₹12000</h4>
+
+<button onclick="addToCart(
+'Tablet',
+12000,
+'images/tablet.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Furniture">
+
+<img src="images/chair.webp">
+
+<h3>Gaming Chair</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>"Very comfortable for long sessions."</p>
+
+<p>
+Comfortable ergonomic gaming chair.
+</p>
+
+<h4>₹8500</h4>
+
+<button onclick="addToCart(
+'Gaming Chair',
+8500,
+'images/chair.webp'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Entertainment">
+
+<img src="images/projector.jpg">
+
+<h3>Projector</h3>
+
+<p>⭐⭐⭐⭐☆ (4.7)</p>
+
+<p>"Great picture quality for movies."</p>
+
+<p>
+HD projector for movies and presentations.
+</p>
+
+<h4>₹15000</h4>
+
+<button onclick="addToCart(
+'Projector',
+15000,
+'images/projector.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Entertainment">
+
+<img src="images/tv.jpg">
+
+<h3>Smart TV</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.9)</p>
+
+<p>"Amazing display and smart features."</p>
+
+<p>
+43-inch Full HD Smart TV.
+</p>
+
+<h4>₹28000</h4>
+
+<button onclick="addToCart(
+'Smart TV',
+28000,
+'images/tv.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Security">
+
+<img src="images/camera.jpg">
+
+<h3>CCTV Camera</h3>
+
+<p>⭐⭐⭐⭐☆ (4.6)</p>
+
+<p>"Reliable day and night security."</p>
+
+<p>
+Security camera with night vision.
+</p>
+
+<h4>₹3500</h4>
+
+<button onclick="addToCart(
+'CCTV Camera',
+3500,
+'images/camera.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Computers">
+
+<img src="images/graphics.jpg">
+
+<h3>Graphics Card</h3>
+
+<p>⭐⭐⭐⭐⭐ (5.0)</p>
+
+<p>"Excellent gaming performance."</p>
+
+<p>
+High-performance gaming GPU.
+</p>
+
+<h4>₹35000</h4>
+
+<button onclick="addToCart(
+'Graphics Card',
+35000,
+'images/graphics.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Computers">
+
+<img src="images/processor.jpeg">
+
+<h3>Processor</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.9)</p>
+
+<p>"Handles multitasking effortlessly."</p>
+
+<p>
+Latest generation CPU processor.
+</p>
+
+<h4>₹18000</h4>
+
+<button onclick="addToCart(
+'Processor',
+18000,
+'images/processor.jpeg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Audio">
+
+<img src="images/micro.jpg">
+
+<h3>Microphone</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>"Excellent camera and battery."</p>
+
+<p>
+Professional USB microphone.
+</p>
+
+<h4>₹2200</h4>
+
+<button onclick="addToCart(
+'Microphone',
+2200,
+'images/micro.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Entertainment">
+
+<img src="images/drone.jpg">
+
+<h3>Drone</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>"Stable flight and clear camera."</p>
+
+<p>
+Camera drone with HD recording.
+</p>
+
+<h4>₹25000</h4>
+
+<button onclick="addToCart(
+'Drone',
+25000,
+'images/drone.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Audio">
+
+<img src="images/headset.jpg">
+
+<h3>VR Headset</h3>
+
+<p>⭐⭐⭐⭐☆ (4.6)</p>
+
+<p>"Immersive gaming experience."</p>
+
+<p>
+Immersive virtual reality headset.
+</p>
+
+<h4>₹12000</h4>
+
+<button onclick="addToCart(
+'VR Headset',
+12000,
+'images/headset.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Accessories">
+
+<img src="images/pad.jpg">
+
+<h3>Cooling Pad</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.7)</p>
+
+<p>
+"Excellent cooling performance and very quiet."
+</p>
+
+<p>
+Cooling stand for laptops.
+</p>
+
+<h4>₹1500</h4>
+
+<button onclick="addToCart(
+'Cooling Pad',
+1500,
+'images/pad.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Computers">
+
+<img src="images/gaming.jpg">
+
+<h3>Gaming Keyboard</h3>
+
+<p>⭐⭐⭐⭐☆ (4.8)</p>
+
+<p>"RGB lighting looks fantastic."</p>
+
+<p>
+RGB mechanical gaming keyboard.
+</p>
+
+<h4>₹3000</h4>
+
+<button onclick="addToCart(
+'Gaming Keyboard',
+3000,
+'images/gaming.jpg'
+)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card" data-category="Networking">
+
+<img src="images/hub.png">
+
+<h3>Smart Home Hub</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.8)</p>
+
+<p>"Makes smart home management easy."</p>
+
+<p>
+Control all smart devices easily.
+</p>
+
+<h4>₹5000</h4>
+
+<button onclick="addToCart(
+'Smart Home Hub',
+5000,
+'images/hub.png'
+)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+<a href="/cart-page" class="view-cart">
+View Cart
+</a>
+
+<a href="/support.html" class="view-cart">
+Customer Support
+</a>
+
+<script>
+
+async function addToCart(name,price,image){
+
+const response=await fetch("/add-to-cart",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+name,
+price,
+image
+})
+});
+
+const data=await response.json();
+
+alert(data.message);
+
+}
+
+function searchProducts(){
+
+let input=
+document.getElementById("search")
+.value
+.toLowerCase();
+
+let cards=
+document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let title=
+card.querySelector("h3")
+.innerText
+.toLowerCase();
+
+if(title.includes(input)){
+card.style.display="block";
+}
+else{
+card.style.display="none";
+}
+
+});
+
+}
+
+function filterProducts(category){
+
+let cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+if(category === "all"){
+card.style.display = "block";
+}
+else if(card.dataset.category === category){
+card.style.display = "block";
+}
+else{
+card.style.display = "none";
+}
+
+});
+
+}
+
+function sortProducts(){
+
+const productsContainer =
+document.querySelector(".products");
+
+const cards =
+Array.from(document.querySelectorAll(".card"));
+
+const sortValue =
+document.getElementById("sort").value;
+
+cards.sort((a,b)=>{
+
+const priceA =
+parseInt(
+a.querySelector("h4")
+.innerText.replace("₹","")
+);
+
+const priceB =
+parseInt(
+b.querySelector("h4")
+.innerText.replace("₹","")
+);
+
+if(sortValue==="low"){
+return priceA-priceB;
+}
+
+if(sortValue==="high"){
+return priceB-priceA;
+}
+
+return 0;
+
+});
+
+productsContainer.innerHTML="";
+
+cards.forEach(card=>{
+productsContainer.appendChild(card);
+});
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Support</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#1e3c72,#2a5298,#4facfe);
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+width:450px;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:#1e3c72;
+margin-bottom:10px;
+}
+
+p{
+text-align:center;
+color:#666;
+margin-bottom:20px;
+}
+
+input,
+textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+font-size:15px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#1e3c72;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2a5298;
+}
+
+
+.store-btn{
+background:#1e3c72;
+margin-top:10px;
+}
+
+.store-btn:hover{
+background:#16315c;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Customer Support</h1>
+
+<p>Need help? Submit your issue below.</p>
+
+<form onsubmit="submitTicket(event)">
+
+<input
+type="text"
+id="name"
+placeholder="Enter Your Name"
+required
+
+>
+
+<input
+type="email"
+id="email"
+placeholder="Enter Your Email"
+required
+
+>
+
+<textarea
+id="issue"
+placeholder="Describe Your Issue"
+required
+></textarea>
+
+<button type="submit">
+Submit Ticket
+</button>
+
+</form>
+
+<button
+type="button"
+class="store-btn"
+onclick="window.location.href='/'">
+← Back To Store
+</button>
+
+</div>
+
+<script>
+
+function submitTicket(event){
+
+event.preventDefault();
+
+const name =
+document.getElementById("name").value;
+
+alert(
+"Support Ticket Submitted Successfully!\n\n" +
+"Thank you, " + name +
+". Our team will contact you soon."
+);
+
+document.querySelector("form").reset();
+
+}
+
+</script>
+
+</body>
+</html>
